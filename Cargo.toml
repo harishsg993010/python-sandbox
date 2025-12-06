@@ -1,0 +1,55 @@
+[package]
+name = "sandbox-python"
+version = "0.1.0"
+edition = "2021"
+description = "A cross-platform Python sandbox runtime using Wasmtime and WASI"
+license = "MIT"
+authors = ["Sandbox Python Contributors"]
+
+[lib]
+name = "sandbox_python"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sandbox-python"
+path = "src/main.rs"
+
+[dependencies]
+# WASM runtime
+wasmtime = "27"
+wasmtime-wasi = "27"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# Platform directories
+directories = "5.0"
+
+# Async runtime for WASI (wasmtime-wasi requires it)
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+# Pipe for output capture
+os_pipe = "1.2"
+
+# Cap-std for WASI filesystem
+cap-std = "3.4"
+
+# Temp directory
+tempfile = "3.14"
+
+# HTTP client for PyPI downloads (synchronous, lightweight)
+ureq = { version = "2.10", features = ["json"] }
+
+[dev-dependencies]
+
+[features]
+default = []
